@@ -7,12 +7,13 @@ class Job extends Model
 {
 use HasFactory;
 
+protected $table = 'job_listings';
+
 public function employer()
 {
 return $this->belongsTo(\App\Models\Employer::class);
 }
 
-protected $table = 'job_listings';
 
 public function tags()
 {
