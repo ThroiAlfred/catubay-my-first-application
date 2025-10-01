@@ -9,15 +9,17 @@ return view('home');
 
 
 Route::get('/jobs', function () {
+
 return view('jobs', [
-'jobs' => Job::with('employer')->paginate(10)
+'jobs' => Job::with(['employer', 'tags'])->paginate(2)
 ]);
 });
 
 
 
-Route::get('/jobs/{id}', function ($id) {
+Route::get('/jobs/{job}', function (Job $job) {
 return view('job', [
-'job' => Job::find($id)
+'job' => $job
 ]);
 });
+ 
